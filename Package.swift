@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "KidozApplovinAdapter",
     platforms: [
-        .iOS(.v12) // or your minimum supported version
+        .iOS(.v14)
     ],
     products: [
         .library(
@@ -13,12 +13,11 @@ let package = Package(
         )
     ],
     dependencies: [
-        // Dependency on core SDK
-        .package(url: "https://github.com/Kidoz-SDK/kidoz-sdk-swift-package.git", from: "10.1.3"),
-        // Dependency on mediation network SDK
-        .package(url: "https://github.com/AppLovin/AppLovin-MAX-Swift-Package.git", "11.4.4"..<"14.0.0")
-    ],
+            .package(url: "https://github.com/Kidoz-SDK/kidoz-sdk-swift-package.git", from: "11.0.0"),
+            .package(url: "https://github.com/AppLovin/AppLovin-MAX-Swift-Package.git", "11.4.4"..<"14.0.0")
+        ],
     targets: [
+        
         .target(
             name: "KidozApplovinAdapterTarget",
             dependencies: [
@@ -29,7 +28,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: "KidozApplovinAdapter",
-            path: "XCFramework/KidozApplovinAdapter.xcframework"
+            url: "https://github.com/Kidoz-SDK/kidoz-ios-frameworks/raw/refs/heads/main/mediation/applovin/3.0.0/KidozApplovinAdapter.zip",
+            checksum: "4de7bac286fcd93f95344d09543d62fffe755631e6e9cdc8645a722e6e89ea8f"
         )
     ]
 )
